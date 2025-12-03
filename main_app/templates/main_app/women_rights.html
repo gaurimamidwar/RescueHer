@@ -1,0 +1,361 @@
+{% extends "main_app/common.html" %}
+{% load static %}
+
+{% block content %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Slab:wght@500&display=swap" rel="stylesheet">
+<style>
+    body {
+        background-color: #f4f7fc;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    .jumbotron {
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    .display-4 {
+        font-family: 'Roboto Slab', serif;
+        font-size: 2.8rem;
+        color: #c71585;
+        font-weight: 700;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .lead {
+        font-weight: 300;
+        color: #555;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+    hr {
+        border: none;
+        height: 3px;
+        background: linear-gradient(to right, #c71585, #ff69b4);
+        margin: 1.5rem 0;
+    }
+    .btn-primary {
+        background-color: #c71585;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        color: #fff;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+        background-color: #a1126b;
+        transform: translateY(-2px);
+    }
+    .search-container {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .search-container input {
+        padding: 0.75rem;
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+    .search-container input:focus {
+        border-color: #c71585;
+        box-shadow: 0 0 5px rgba(199, 21, 133, 0.3);
+    }
+    .right-list {
+        list-style: none;
+        padding: 0;
+    }
+    .right-item {
+        background-color: #fff;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    .right-item:hover {
+        transform: translateY(-3px);
+    }
+    .right-title {
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: #333;
+        padding: 1rem;
+        background: linear-gradient(to right, #f9e6f0, #fff);
+        cursor: pointer;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .right-title::after {
+        content: '\25BC';
+        font-size: 0.9rem;
+        transition: transform 0.3s ease;
+    }
+    .right-title.active::after {
+        transform: rotate(180deg);
+    }
+    .right-details {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1rem;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .right-details.active {
+        max-height: 500px;
+        padding: 1rem;
+    }
+    .right-details ul {
+        list-style: none;
+        padding: 0;
+    }
+    .right-details li {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 0.5rem;
+        position: relative;
+        padding-left: 1.2rem;
+    }
+    .right-details li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: #c71585;
+        font-size: 1.2rem;
+    }
+    .right-details a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .right-details a:hover {
+        text-decoration: underline;
+    }
+    .no-results {
+        text-align: center;
+        padding: 2rem;
+        color: #555;
+        font-size: 1.1rem;
+        display: none;
+    }
+    @media (max-width: 768px) {
+        .display-4 {
+            font-size: 2rem;
+        }
+        .lead {
+            font-size: 1rem;
+        }
+        .right-title {
+            font-size: 1.1rem;
+        }
+        .right-details li {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="jumbotron">
+            <h1 class="display-4">Women's Rights</h1>
+            <p class="lead"><b>"Awareness about Your Rights gives You the Might to Be Treated Right"</b></p>
+            <hr>
+            <a class="btn btn-primary" href="https://www.indiatoday.in/education-today/gk-current-affairs/story/11-women-rights-india-312263-2016-03-08" role="button" target="_blank">Details</a>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search rights..." onkeyup="searchRights()">
+        </div>
+
+        <ul class="right-list" id="rightList">
+            <li class="right-item">
+                <h3 class="right-title">Legal Services Authorities</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Provides free legal services to Indian women.</li>
+                        <li><a href="https://nalsa.gov.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right Against Workplace Harassment</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>The Sexual Harassment of Women at Workplace Act allows a woman to file a complaint.</li>
+                        <li>Complaints can be submitted to the Internal Complaints Committee (ICC) within 3 months.</li>
+                        <li><a href="https://wcd.nic.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right to Zero FIR</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>FIR can be filed at any police station irrespective of location.</li>
+                        <li>It can be later transferred to the correct jurisdiction.</li>
+                        <li><a href="https://www.india.gov.in/people-groups/law-and-order" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right Against Domestic Violence</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Section 498 IPC protects women from domestic violence by husband, male live-in partner, or relatives.</li>
+                        <li><a href="https://wcd.nic.in/act/domestic-violence-act-2005" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Pre-Conception and Pre-Natal Diagnostic Techniques</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Prevents sex selection before or after conception.</li>
+                        <li>Helps reduce illegal and unwanted abortions.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Pre-Conception_and_Pre-Natal_Diagnostic_Techniques_Act" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right to Free Legal Aid</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Female rape victims can get free legal aid from Legal Services Authority.</li>
+                        <li><a href="https://nalsa.gov.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right to Equal Pay</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Working women have the right to equal salary as men under the Equal Remuneration Act.</li>
+                        <li><a href="https://wcd.nic.in/act/equal-remuneration-act-1976" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right to Anonymous Identity (Sexual Assault Victims)</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Victims may record statements alone or in presence of a female police officer to protect privacy.</li>
+                        <li><a href="https://www.indiacode.nic.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right Not to Be Arrested at Night</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Women cannot be arrested after sunset and before sunrise except under special magistrate orders.</li>
+                        <li><a href="https://www.india.gov.in/people-groups/law-and-order" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right to Register Virtual Complaints</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Women can file complaints via email or post if unable to visit a police station.</li>
+                        <li><a href="https://www.india.gov.in/people-groups/law-and-order" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Hindu Succession Act</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Recognizes the right of women to inherit parental property equally with men.</li>
+                        <li><a href="https://indiacode.nic.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right Against Indecent Representation</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Depiction of a woman's figure in an indecent or derogatory way is punishable.</li>
+                        <li><a href="https://indiacode.nic.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right Against Being Stalked</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Section 354D IPC allows legal action if a woman is followed, contacted repeatedly, or monitored online without consent.</li>
+                        <li><a href="https://indiacode.nic.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="right-item">
+                <h3 class="right-title">Right to Dignity and Decency</h3>
+                <div class="right-details">
+                    <ul>
+                        <li>Any medical examination on a woman must be performed by, or in presence of, another woman.</li>
+                        <li><a href="https://wcd.nic.in/" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+        <div class="no-results" id="noResults">No rights found matching your search.</div>
+    </div>
+
+    <script>
+        // Toggle collapsible sections
+        document.querySelectorAll('.right-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const details = title.nextElementSibling;
+                const isActive = details.classList.contains('active');
+                document.querySelectorAll('.right-details').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                document.querySelectorAll('.right-title').forEach(t => {
+                    t.classList.remove('active');
+                });
+                if (!isActive) {
+                    details.classList.add('active');
+                    title.classList.add('active');
+                }
+            });
+        });
+
+        // Search functionality
+        function searchRights() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.right-item');
+            const noResults = document.getElementById('noResults');
+            let hasVisibleItems = false;
+
+            items.forEach(item => {
+                const title = item.querySelector('.right-title').textContent.toLowerCase();
+                const details = item.querySelector('.right-details').textContent.toLowerCase();
+                if (title.includes(input) || details.includes(input)) {
+                    item.style.display = 'block';
+                    hasVisibleItems = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasVisibleItems ? 'none' : 'block';
+        }
+    </script>
+</body>
+{% endblock %}

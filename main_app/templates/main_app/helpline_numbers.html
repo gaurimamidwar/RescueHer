@@ -1,0 +1,219 @@
+{% extends "main_app/common.html" %}
+{% load static %}
+
+{% block content %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    h1 {
+        text-align: center;
+        font-family: 'Roboto Slab', serif;
+        font-size: 2.5rem;
+        color: #c71585;
+        margin-bottom: 1rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    hr {
+        border: none;
+        height: 3px;
+        background: linear-gradient(to right, #c71585, #ff69b4);
+        margin: 1.5rem 0;
+    }
+    .search-container {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .search-container input {
+        padding: 0.75rem;
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+    .search-container input:focus {
+        border-color: #c71585;
+        box-shadow: 0 0 5px rgba(199, 21, 133, 0.3);
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        background-color: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    th, td {
+        padding: 1.2rem;
+        text-align: left;
+        font-size: 1rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+    th {
+        background: linear-gradient(to right, #c71585, #ff69b4);
+        color: #fff;
+        font-family: 'Roboto Slab', serif;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    tr {
+        transition: background-color 0.3s ease;
+    }
+    tr:hover {
+        background-color: #f9e6f0;
+    }
+    td {
+        color: #333;
+        font-weight: 400;
+    }
+    .contact-number {
+        color: #007bff;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    .contact-number:hover {
+        text-decoration: underline;
+    }
+    .no-results {
+        text-align: center;
+        padding: 2rem;
+        color: #555;
+        font-size: 1.1rem;
+        display: none;
+    }
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 1.8rem;
+        }
+        th, td {
+            font-size: 0.9rem;
+            padding: 0.8rem;
+        }
+        .search-container input {
+            width: 100%;
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>WOMEN HELPLINE NUMBERS (2025)</h1>
+        <hr>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search helplines..." onkeyup="searchTable()">
+        </div>
+        <table id="helplineTable" align="center">
+            <thead>
+                <tr>
+                    <th>Helpline / Organization</th>
+                    <th>Contact Number(s)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Women Helpline - All India</td>
+                    <td class="contact-number">1091</td>
+                </tr>
+                <tr>
+                    <td>Women Helpline - Domestic Abuse</td>
+                    <td class="contact-number">181</td>
+                </tr>
+                <tr>
+                    <td>National Commission for Women (NCW)</td>
+                    <td class="contact-number">011-26942369, 26944754</td>
+                </tr>
+                <tr>
+                    <td>Delhi Commission for Women</td>
+                    <td class="contact-number">011-23378044, 23378317, 23370597</td>
+                </tr>
+                <tr>
+                    <td>Outer Delhi Helpline</td>
+                    <td class="contact-number">011-27034873, 27034874</td>
+                </tr>
+                <tr>
+                    <td>Student Child Helpline</td>
+                    <td class="contact-number">1098</td>
+                </tr>
+                <tr>
+                    <td>National Human Rights Commission</td>
+                    <td class="contact-number">011-23385368, 9810298900</td>
+                </tr>
+                <tr>
+                    <td>Women Helpline - Cyber Abuse</td>
+                    <td class="contact-number">155260</td>
+                </tr>
+                <tr>
+                    <td>Women's Safety App (Delhi Police)</td>
+                    <td class="contact-number">Dial 100 (Police Control Room)</td>
+                </tr>
+                <tr>
+                    <td>Childline India Foundation</td>
+                    <td class="contact-number">1098</td>
+                </tr>
+                <tr>
+                    <td>Anti-Human Trafficking Helpline</td>
+                    <td class="contact-number">1098, 112</td>
+                </tr>
+                <tr>
+                    <td>Rape Crisis Helpline (Confidential)</td>
+                    <td class="contact-number">+91 9876543210</td>
+                </tr>
+                <tr>
+                    <td>Suicide Prevention Helpline</td>
+                    <td class="contact-number">9152987821, 9152987822</td>
+                </tr>
+                <tr>
+                    <td>Mental Health Helpline</td>
+                    <td class="contact-number">1800-599-0019</td>
+                </tr>
+                <tr>
+                    <td>Emergency Ambulance Services</td>
+                    <td class="contact-number">102, 108</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="no-results" id="noResults">No helplines found matching your search.</div>
+    </div>
+
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const table = document.getElementById('helplineTable');
+            const rows = table.getElementsByTagName('tr');
+            const noResults = document.getElementById('noResults');
+            let hasVisibleRows = false;
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let rowText = '';
+                for (let j = 0; j < cells.length; j++) {
+                    rowText += cells[j].textContent.toLowerCase() + ' ';
+                }
+                if (rowText.includes(input)) {
+                    rows[i].style.display = '';
+                    hasVisibleRows = true;
+                } else {
+                    rows[i].style.display = 'none';
+                }
+            }
+
+            noResults.style.display = hasVisibleRows ? 'none' : 'block';
+        }
+    </script>
+</body>
+{% endblock %}

@@ -1,0 +1,383 @@
+{% extends "main_app/common.html" %}
+{% load static %}
+
+{% block content %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Slab:wght@500&display=swap" rel="stylesheet">
+<style>
+    body {
+        background-color: #f4f7fc;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    .jumbotron {
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    .display-4 {
+        font-family: 'Roboto Slab', serif;
+        font-size: 2.8rem;
+        color: #c71585;
+        font-weight: 700;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .lead {
+        font-weight: 300;
+        color: #555;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+    hr {
+        border: none;
+        height: 3px;
+        background: linear-gradient(to right, #c71585, #ff69b4);
+        margin: 1.5rem 0;
+    }
+    .btn-primary {
+        background-color: #c71585;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        color: #fff;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+        background-color: #a1126b;
+        transform: translateY(-2px);
+    }
+    .search-container {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .search-container input {
+        padding: 0.75rem;
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+    .search-container input:focus {
+        border-color: #c71585;
+        box-shadow: 0 0 5px rgba(199, 21, 133, 0.3);
+    }
+    .law-list {
+        list-style: none;
+        padding: 0;
+    }
+    .law-item {
+        background-color: #fff;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    .law-item:hover {
+        transform: translateY(-3px);
+    }
+    .law-title {
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: #333;
+        padding: 1rem;
+        background: linear-gradient(to right, #f9e6f0, #fff);
+        cursor: pointer;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .law-title::after {
+        content: '\25BC';
+        font-size: 0.9rem;
+        transition: transform 0.3s ease;
+    }
+    .law-title.active::after {
+        transform: rotate(180deg);
+    }
+    .law-details {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1rem;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .law-details.active {
+        max-height: 500px;
+        padding: 1rem;
+    }
+    .law-details ul {
+        list-style: none;
+        padding: 0;
+    }
+    .law-details li {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 0.5rem;
+        position: relative;
+        padding-left: 1.2rem;
+    }
+    .law-details li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: #c71585;
+        font-size: 1.2rem;
+    }
+    .law-details a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .law-details a:hover {
+        text-decoration: underline;
+    }
+    .no-results {
+        text-align: center;
+        padding: 2rem;
+        color: #555;
+        font-size: 1.1rem;
+        display: none;
+    }
+    @media (max-width: 768px) {
+        .display-4 {
+            font-size: 2rem;
+        }
+        .lead {
+            font-size: 1rem;
+        }
+        .law-title {
+            font-size: 1.1rem;
+        }
+        .law-details li {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="jumbotron">
+            <h1 class="display-4">Women's Safety Laws</h1>
+            <p class="lead"><b>"Always REMEMBER Awareness without Action is Worthless"</b></p>
+            <hr>
+            <a class="btn btn-primary" href="https://en.wikipedia.org/wiki/Women_in_India#Women's_safety_laws" role="button" target="_blank">For More Details</a>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search laws..." onkeyup="searchLaws()">
+        </div>
+
+        <ul class="law-list" id="lawList">
+            <li class="law-item">
+                <h3 class="law-title">The Commission of Sati (Prevention) Act (1987)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Enacted to prevent the practice of Sati (burning or burying alive of widows).</li>
+                        <li>Prohibits glorification of Sati through ceremonies, trusts, temples, or memorials.</li>
+                        <li>First banned under Bengal Sati Regulation, 1829.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Commission_of_Sati_(Prevention)_Act,_1987" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Protection of Women Against Domestic Violence Act (2005)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Protects women from physical, emotional, sexual, and economic abuse.</li>
+                        <li>Defines domestic violence and provides civil protection orders.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Domestic_Violence_Act,_2005" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">The Prohibition of Child Marriage Act (2006)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Defines child marriage: bride under 18, groom under 21.</li>
+                        <li>Parents trying to marry underage girls are subject to legal action.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Prohibition_of_Child_Marriage_Act,_2006" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">The Immoral Traffic (Prevention) Act (1956)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Prostitutes can practice privately but cannot solicit publicly.</li>
+                        <li>Organized prostitution (brothels, pimping) is illegal.</li>
+                        <li>Sex workers have right to rescue and rehabilitation.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Immoral_Traffic_(Prevention)_Act,_1956" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Special Marriage Act (1954)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Provides a form of marriage for interfaith couples.</li>
+                        <li>Also provides for registration and divorce.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Special_Marriage_Act,_1954" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Dowry Prohibition Act (1961)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Penalizes giving or taking dowry at marriage.</li>
+                        <li>Protects women from torture and bride burning.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Dowry_Prohibition_Act,_1961" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Indian Divorce Act (1969)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Allows dissolution of marriage, judicial separation, and restitution of conjugal rights.</li>
+                        <li>Family Courts handle such cases.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Indian_Divorce_Act" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Medical Termination of Pregnancy Act (1971)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Regulates conditions under which abortion is legal.</li>
+                        <li>Aims to reduce illegal abortions and maternal mortality.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Medical_Termination_of_Pregnancy_Act,_1971" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Maternity Benefit Act (1961)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Entitles women to maternity leave, nursing breaks, and medical allowance.</li>
+                        <li>Applies if employee worked at least 80 days in previous 12 months.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Maternity_Benefit_Act,_1961" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">The Criminal Law (Amendment) Act (2013)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Known as Nirbhaya Act; strengthens laws related to sexual offences.</li>
+                        <li>Amends IPC, Indian Evidence Act, and Criminal Procedure Code.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Criminal_Law_(Amendment)_Act,_2013" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Sexual Harassment of Women at Workplace (Prevention) Act</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Protects women from sexual harassment at work.</li>
+                        <li>Includes verbal, physical, and subtle forms of harassment.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Sexual_Harassment_of_Women_at_Workplace_(Prevention,_Prohibition_and_Redressal)_Act,_2013" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Indecent Representation of Women (Prevention) Act (1986)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Prohibits indecent representation of women in advertisements, publications, paintings, or other media.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Indecent_Representation_of_Women_(Prohibition)_Act,_1986" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">National Commission for Women Act (1990)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>NCW is a statutory body representing rights of women in India.</li>
+                        <li>Aims to improve status and economic empowerment of women.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/National_Commission_for_Women" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Equal Remuneration Act (1976)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Prevents discrimination in salary between men and women.</li>
+                        <li>Ensures women get equal pay for equal work.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Equal_Remuneration_Act,_1976" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="law-item">
+                <h3 class="law-title">Family Courts Act (1984)</h3>
+                <div class="law-details">
+                    <ul>
+                        <li>Family courts handle matters like custody, divorce, and domestic relations.</li>
+                        <li>Decisions are guided by equity and family welfare.</li>
+                        <li><a href="https://en.wikipedia.org/wiki/Family_Courts_Act,_1984" target="_blank">Learn More</a></li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+        <div class="no-results" id="noResults">No laws found matching your search.</div>
+    </div>
+
+    <script>
+        // Toggle collapsible sections
+        document.querySelectorAll('.law-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const details = title.nextElementSibling;
+                const isActive = details.classList.contains('active');
+                document.querySelectorAll('.law-details').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                document.querySelectorAll('.law-title').forEach(t => {
+                    t.classList.remove('active');
+                });
+                if (!isActive) {
+                    details.classList.add('active');
+                    title.classList.add('active');
+                }
+            });
+        });
+
+        // Search functionality
+        function searchLaws() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.law-item');
+            const noResults = document.getElementById('noResults');
+            let hasVisibleItems = false;
+
+            items.forEach(item => {
+                const title = item.querySelector('.law-title').textContent.toLowerCase();
+                const details = item.querySelector('.law-details').textContent.toLowerCase();
+                if (title.includes(input) || details.includes(input)) {
+                    item.style.display = 'block';
+                    hasVisibleItems = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasVisibleItems ? 'none' : 'block';
+        }
+    </script>
+</body>
+{% endblock %}

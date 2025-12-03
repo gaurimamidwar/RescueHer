@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wonder Women of India{% endblock %}</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #6b7280);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        /* Navigation Animations */
+        .navbar {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            animation: slideDownNav 0.5s ease-out;
+        }
+        @keyframes slideDownNav {
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .nav-link, .dropdown-trigger {
+            color: #f9fafb !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover, .dropdown-trigger:hover {
+            color: #f472b6 !important;
+            transform: scale(1.1);
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+        }
+        .dropdown-content {
+            background: #1e3a8a !important;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: fadeIn 0.3s ease-out;
+            min-width: 200px;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-content li a {
+            color: #f9fafb !important;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+        }
+        .dropdown-content li a:hover {
+            background: #f472b6 !important;
+            color: #1e3a8a !important;
+        }
+        .navbar-brand i {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .navbar-brand i:hover {
+            color: #f472b6 !important;
+            transform: rotate(360deg);
+        }
+        .emergency-link {
+            color: #d93025 !important;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .emergency-link:hover {
+            text-shadow: 0 0 10px rgba(217, 48, 37, 0.8);
+            transform: scale(1.1);
+        }
+        /* Footer Animations */
+        .page-footer {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6) !important;
+            padding: 3rem 0;
+            text-align: center;
+            animation: slideUpFooter 0.5s ease-out;
+        }
+        @keyframes slideUpFooter {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .page-footer h4, .page-footer a {
+            color: #f9fafb;
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease-out;
+        }
+        .page-footer a:hover {
+            color: #f472b6;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.7);
+            transform: translateY(-3px);
+        }
+        .footer-copyright {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #e5e7eb;
+        }
+        .footer-copyright a {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-copyright a:hover {
+            color: #f472b6;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.7);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .nav-link, .dropdown-trigger {
+                font-size: 1rem;
+            }
+            .page-footer {
+                padding: 2rem 0;
+            }
+            .page-footer h4 {
+                font-size: 1.5rem;
+            }
+            .footer-copyright {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    {% block extra_head %}
+    {% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="/home"><i class="material-icons medium white-text">home</i></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link emergency-link" href="/emergency_contact"><h5><b>Emergency Contacts</b></h5></a>
+                </li>
+                <li class="nav-item" style="padding-left:10px">
+                    <a class="nav-link dropdown-trigger" href="#" data-target="dropdown2"><h5>More</h5></a>
+                </li>
+                <ul id="dropdown2" class="dropdown-content">
+                    <li><a href="/women_rights">Women's Rights</a></li>
+                    <li class="divider" tabindex="-1"></li>
+                    <li><a href="/women_laws">Women's Safety Laws</a></li>
+                    <li class="divider" tabindex="-1"></li>
+                    <li><a href="/helpline_numbers">Women Helpline Numbers</a></li>
+                </ul>
+            </ul>
+            <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-trigger" href="#" data-target="dropdown3"><h5>{{ user.username }}</h5></a>
+                    </li>
+                    <ul id="dropdown3" class="dropdown-content">
+                        <li><a href="/logout">Logout</a></li>
+                    </ul>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-trigger" href="#" data-target="dropdown4"><h5>User</h5></a>
+                    </li>
+                    <ul id="dropdown4" class="dropdown-content">
+                        <li><a href="/register">Register</a></li>
+                        <li class="divider" tabindex="-1"></li>
+                        <li><a href="/login">Login</a></li>
+                    </ul>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link emergency-link" href="/emergency"><h5><b>EMERGENCY</b></h5></a>
+                </li>
+            </ul>
+            <script>
+                $(document).ready(function(){
+                    $('.dropdown-trigger').dropdown({
+                        coverTrigger: false,
+                        constrainWidth: false,
+                        alignment: 'left',
+                        hover: false // Ensure dropdown only opens on click
+                    });
+                    $('.tooltipped').tooltip();
+                });
+            </script>
+        </div>
+    </nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>M.toast({html: "{{message}}", classes: 'rounded bg-blue-900 text-white', displayLength:4000});</script>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+    <footer class="page-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col l6 s12">
+                    <h4 class="white-text"><b>OUR MOTTO</b></h4>
+                    <p class="grey-text text-lighten-4"><h4>"FIGHT BACK! BE ALERT!"</h4></p>
+                </div>
+                <div class="col l4 offset-l2 s12">
+                    <ul>
+                        <li><a href="/home">Return To Home</a></li>
+                        <li><a href="/developers">Developers</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">
+                Created by Gauri Mamidwar | <a href="mailto:gaurimamidwar@gmail.com">gaurimamidwar@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

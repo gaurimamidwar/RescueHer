@@ -1,0 +1,147 @@
+{% extends 'main_app/common.html' %}
+
+{% block content %}
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7fc;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+        .jumbotron {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .display-4 {
+            font-weight: 700;
+            color: #dc3545; /* Changed to red */
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+        }
+        .lead {
+            font-weight: 300;
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .btn-primary {
+            background-color: #28a745;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-info {
+            background-color: #007bff;
+            border: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-info:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            border: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+        .table {
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .thead {
+            background-color: #e9ecef;
+            color: #1a3c34;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #f8f9fa;
+        }
+        .table-striped tbody tr:hover {
+            background-color: #e9f7ef;
+            transition: background-color 0.3s ease;
+        }
+        h6 {
+            font-weight: 600;
+            color: #1a3c34;
+            font-size: 1.1rem;
+        }
+        hr {
+            border-top: 2px solid #e9ecef;
+            margin: 1.5rem 0;
+        }
+        @media (max-width: 768px) {
+            .display-4 {
+                font-size: 2rem;
+            }
+            .lead {
+                font-size: 1rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="jumbotron container">
+        <h1 class="display-4">Emergency Contacts</h1>
+        <p class="lead">Save your trusted contacts. In an emergency, your contacts are just one <b>CLICK</b> away.</p>
+        <hr>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h6>Saved Contacts: <strong>{{ total_contacts }}</strong></h6>
+                <hr>
+                <a class="btn btn-primary btn-block mb-3" href="{% url 'main_app:create_contact' %}">Create Contact</a>
+                <table class="table table-striped">
+                    <thead class="thead">
+                        <tr>
+                            <th>Name</th>
+                            <th>Relation</th>
+                            <th>Email</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contact in contacts.all %}
+                        <tr>
+                            <td>{{ contact.name }}</td>
+                            <td>{{ contact.relation }}</td>
+                            <td>{{ contact.email }}</td>
+                            <td><a class="btn btn-info btn-sm" href="{% url 'main_app:update_contact' contact.id %}">Update</a></td>
+                            <td><a class="btn btn-danger btn-sm" href="{% url 'main_app:delete_contact' contact.id %}">Delete</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}
+</html>

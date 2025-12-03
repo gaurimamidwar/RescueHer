@@ -1,0 +1,35 @@
+{% extends "main_app/common.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <br>
+    <div class="jumbotron" style="background-color:white; text-align: center; padding: 2rem;">
+        <!-- Note: Move these font imports to the <head> section of main_app/common.html -->
+        <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet"> -->
+        <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet"> -->
+        <h1 class="display-4" style="color: rgb(184, 25, 25); font-family: 'Poppins', sans-serif; font-size: 3.5rem;">ABOUT US</h1>
+        <p class="lead" style="font-family: 'Roboto', sans-serif; font-size: 1.2rem; line-height: 1.6;">
+            Welcome to Rescue, an initiative to fight against the heinous crimes against women happening in society. 
+            The most active way to inform that you are in danger and need HELP with your current location. 
+            <b>"Fight Back! Be Alert!"</b> is our motto, and we're dedicated to providing you the very best technological 
+            measures to ensure your security 24/7. Women can rely on our website to receive help as soon as possible. 
+            This is an approach to combat the rising crime rate against women in society. We hope that our services make 
+            you feel stronger and safer during challenging times.
+        </p>
+        <hr class="my-4" style="border-color: rgb(184, 25, 25); width: 50%; margin: auto;">
+        
+        <!-- Mission Statement Section -->
+        <div class="mission-statement" style="margin: 2rem 0;">
+            <h2 style="font-family: 'Poppins', sans-serif; color: rgb(184, 25, 25); font-size: 2.5rem;">Our Mission</h2>
+            <p style="font-family: 'Roboto', sans-serif; font-size: 1.1rem; line-height: 1.6;">
+                Our mission is to empower women with cutting-edge technology to ensure their safety and security. 
+                We strive to create a society where every woman feels confident and protected, with immediate access 
+                to help whenever needed. By leveraging technology, we aim to reduce crime rates and foster a safer 
+                environment for all.
+            </p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

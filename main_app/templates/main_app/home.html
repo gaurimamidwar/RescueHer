@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wonder Women of India{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #6b7280);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        /* Navigation Animations */
+        .navbar {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        .nav-link, .dropdown-trigger {
+            color: #f9fafb;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover, .dropdown-trigger:hover {
+            color: #f472b6 !important;
+            transform: scale(1.1);
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+        }
+        .dropdown-content {
+            background: #1e3a8a;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: slideDown 0.3s ease;
+            min-width: 200px;
+        }
+        @keyframes slideDown {
+            0% { transform: translateY(-10px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .dropdown-content li a {
+            color: #f9fafb !important;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+        }
+        .dropdown-content li a:hover {
+            background: #f472b6;
+            color: #1e3a8a !important;
+        }
+        /* Hero Section Animations */
+        .hero-section {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-image {
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            object-fit: cover;
+            filter: brightness(0.6);
+            animation: zoomEffect 10s infinite ease-in-out;
+            margin: 0 auto;
+        }
+        @keyframes zoomEffect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .hero-text {
+            text-align: center;
+            color: #f9fafb;
+            animation: fadeInUp 1.5s ease-out;
+            position: absolute;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #f472b6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        .hero-text p {
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        /* Safety Quiz Animations */
+        .safety-card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            margin: 2rem auto;
+            padding: 2rem;
+            max-width: 800px;
+            text-align: center;
+            animation: slideUp 1s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        @keyframes slideUp {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .safety-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+        .quiz-modal {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            max-width: 600px;
+            padding: 1.5rem;
+            animation: scaleIn 0.5s ease-out;
+            text-align: center;
+        }
+        @keyframes scaleIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .quiz-container form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .quiz-container form p {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            width: 100%;
+            max-width: 500px;
+            text-align: left;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .quiz-container form p:hover {
+            background: #e5e7eb;
+            transform: translateX(5px);
+        }
+        .btn-custom {
+            background: linear-gradient(45deg, #f472b6, #60a5fa);
+            border-radius: 9999px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(244, 114, 182, 0.7);
+        }
+        /* Resources Section Animations */
+        .resources-section {
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            margin: 2rem auto;
+            padding: 2rem;
+            max-width: 1000px;
+            text-align: center;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+        .resource-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 2px solid #f472b6;
+            border-radius: 9999px;
+            padding: 0.75rem;
+            margin: 0.75rem auto;
+            max-width: 400px;
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .resource-links a:hover {
+            background: #f472b6;
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(244, 114, 182, 0.7);
+        }
+        .resource-links a .fas {
+            margin-right: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        .resource-links a:hover .fas {
+            transform: rotate(360deg);
+        }
+        /* Slideshow Animations */
+        .slideshow-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+        }
+        .mySlides img {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 12px;
+            animation: fadeInSlide 1s ease-out;
+        }
+        @keyframes fadeInSlide {
+            0% { opacity: 0; transform: translateX(20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.7);
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .prev:hover, .next:hover {
+            background: #f472b6;
+            transform: translateY(-50%) scale(1.2);
+        }
+        .prev { left: 1rem; }
+        .next { right: 1rem; }
+        /* Footer Animations */
+        .footer {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .footer a {
+            color: #f9fafb;
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease-out;
+        }
+        .footer a:hover {
+            color: #f472b6;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.7);
+            transform: translateY(-3px);
+        }
+        .footer-copyright {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #e5e7eb;
+        }
+        .footer-copyright a {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-copyright a:hover {
+            color: #f472b6;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.7);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section { height: 60vh; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .safety-card, .resources-section { margin: 1.5rem; padding: 1.5rem; }
+            .mySlides img { max-width: 100%; height: auto; }
+            .navbar { padding: 1rem; }
+            .nav-link, .dropdown-trigger { font-size: 1rem; }
+            .quiz-container form p { text-align: center; }
+            .footer-copyright { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar flex items-center justify-between">
+        <a href="/home"><i class="material-icons text-white text-4xl">home</i></a>
+        <div class="flex items-center space-x-6">
+            <a class="nav-link text-red-500 font-semibold" href="/emergency_contact">Emergency Contacts</a>
+            <a class="dropdown-trigger nav-link text-white" href="#!" data-target="dropdown2">More</a>
+            <ul id="dropdown2" class="dropdown-content">
+                <li><a href="/women_rights">Women's Rights</a></li>
+                <li class="divider"></li>
+                <li><a href="/women_laws">Women's Safety Laws</a></li>
+                <li class="divider"></li>
+                <li><a href="/helpline_numbers">Women Helpline Numbers</a></li>
+            </ul>
+            {% if user.is_authenticated %}
+                <a class="dropdown-trigger nav-link text-white" href="#!" data-target="dropdown3">{{ user.username }}</a>
+                <ul id="dropdown3" class="dropdown-content">
+                    <li><a href="/logout">Logout</a></li>
+                </ul>
+            {% else %}
+                <a class="dropdown-trigger nav-link text-white" href="#!" data-target="dropdown4">User</a>
+                <ul id="dropdown4" class="dropdown-content">
+                    <li><a href="/register">Register</a></li>
+                    <li class="divider"></li>
+                    <li><a href="/login">Login</a></li>
+                </ul>
+            {% endif %}
+            <a class="nav-link text-red-500 font-bold" href="/emergency">EMERGENCY!</a>
+        </div>
+        <script>
+            $(document).ready(function(){
+                $('.dropdown-trigger').dropdown({
+                    coverTrigger: false,
+                    constrainWidth: false,
+                    alignment: 'left',
+                    hover: false // Ensure dropdown only opens on click
+                });
+                $('.modal').modal();
+            });
+        </script>
+    </nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>M.toast({html: "{{message}}", classes: 'rounded bg-blue-900 text-white', displayLength:4000});</script>
+        {% endfor %}
+    {% endif %}
+
+    <div class="hero-section">
+        <img class="hero-image" src="{% static 'Images/rescues.gif' %}" alt="Hero Image">
+        <div class="hero-text">
+            <h1>Wonder Women of India</h1>
+            <p class="text-xl mt-4">Empowering Strength & Safety in 2025</p>
+            <a href="#safetyQuizModal" class="btn-custom mt-6 inline-block modal-trigger">Take the Quiz</a>
+        </div>
+    </div>
+
+    <div class="safety-card container mx-auto">
+        <h2 class="text-3xl font-bold text-blue-900">Test Your Safety Knowledge</h2>
+        <p class="text-lg text-gray-700 mt-2">Take our 6-question quiz to learn key safety tips!</p>
+        <a class="btn-custom mt-4 inline-block modal-trigger" href="#safetyQuizModal">Start Quiz</a>
+        <div id="safetyQuizModal" class="modal quiz-modal">
+            <div class="modal-content">
+                <h4 class="text-2xl font-bold text-blue-900">Safety Quiz</h4>
+                <div id="quizContainer" class="quiz-container"></div>
+                <p id="quizResult" class="text-lg"></p>
+                <button class="btn-custom hidden" id="submitBtn" onclick="submitAnswer()">Submit</button>
+                <button class="btn-custom hidden" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+                <button class="btn-custom hidden" id="finishBtn" onclick="finishQuiz()">Finish</button>
+            </div>
+            <div class="modal-footer">
+                <a href="#!" class="modal-close btn-flat text-blue-900">Close</a>
+            </div>
+        </div>
+        <script>
+            const quizQuestions = [
+                { question: "What should you do if you feel unsafe in a public place?", options: ["Stay silent and avoid attention", "Move to a crowded area and stay alert", "Use your phone to distract yourself"], correct: "b" },
+                { question: "Which number should you call for emergency help in India?", options: ["911", "100", "112"], correct: "c" },
+                { question: "What is a good practice when walking alone at night?", options: ["Listen to music with earphones", "Stay in well-lit areas", "Walk with your head down"], correct: "b" },
+                { question: "How can you verify a cab driver before entering?", options: ["Check their ID and match with app details", "Ask for their phone number", "Take a photo of the driver"], correct: "a" },
+                { question: "What should you do if someone is following you?", options: ["Run immediately", "Change direction and head to a public place", "Confront them"], correct: "b" },
+                { question: "What should you avoid sharing on social media for safety?", options: ["Your favorite movie", "Your current location", "Your hobbies"], correct: "b" }
+            ];
+            let currentQuestion = 0;
+            let score = 0;
+
+            function loadQuestion() {
+                if (currentQuestion < quizQuestions.length) {
+                    const q = quizQuestions[currentQuestion];
+                    document.getElementById('quizContainer').innerHTML = `
+                        <p class="quiz-question text-lg font-semibold text-blue-900"><strong>Question ${currentQuestion + 1} of 6:</strong> ${q.question}</p>
+                        <form>
+                            ${q.options.map((option, index) => `
+                                <p>
+                                    <label>
+                                        <input name="q${currentQuestion}" type="radio" value="${String.fromCharCode(97 + index)}" />
+                                        <span>${String.fromCharCode(97 + index)}. ${option}</span>
+                                    </label>
+                                </p>
+                            `).join('')}
+                        </form>
+                    `;
+                    document.getElementById('quizResult').innerHTML = '';
+                    document.getElementById('submitBtn').classList.remove('hidden');
+                    document.getElementById('nextBtn').classList.add('hidden');
+                    document.getElementById('finishBtn').classList.add('hidden');
+                }
+            }
+
+            function submitAnswer() {
+                const answer = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+                const result = document.getElementById('quizResult');
+                if (!answer) {
+                    result.innerHTML = 'Please select an answer!';
+                    result.className = 'text-red-500';
+                    return;
+                }
+                if (answer.value === quizQuestions[currentQuestion].correct) {
+                    score++;
+                    result.innerHTML = 'Correct! Well done!';
+                    result.className = 'text-green-500';
+                } else {
+                    const correctOption = quizQuestions[currentQuestion].options[quizQuestions[currentQuestion].correct.charCodeAt(0) - 97];
+                    result.innerHTML = `Incorrect. The correct answer is: ${correctOption}`;
+                    result.className = 'text-red-500';
+                }
+                document.getElementById('submitBtn').classList.add('hidden');
+                if (currentQuestion < quizQuestions.length - 1) {
+                    document.getElementById('nextBtn').classList.remove('hidden');
+                } else {
+                    document.getElementById('finishBtn').classList.remove('hidden');
+                }
+            }
+
+            function nextQuestion() {
+                currentQuestion++;
+                loadQuestion();
+            }
+
+            function finishQuiz() {
+                document.getElementById('quizContainer').innerHTML = `<h5 class="text-xl font-bold text-blue-900">Quiz Complete! Your score: ${score}/6</h5>`;
+                document.getElementById('quizResult').innerHTML = '';
+                document.getElementById('submitBtn').classList.add('hidden');
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('finishBtn').classList.add('hidden');
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                loadQuestion();
+                document.getElementById('safetyQuizModal').addEventListener('open.modal', function() {
+                    currentQuestion = 0;
+                    score = 0;
+                    loadQuestion();
+                });
+            });
+        </script>
+    </div>
+
+    <div class="resources-section container mx-auto">
+        <h2 class="text-3xl font-bold text-blue-900">2025 Women Empowerment Resources</h2>
+        <p class="text-lg text-gray-700 mt-2">Key resources for women's rights and safety</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div class="resource-links">
+                <a href="https://www.unwomen.org/en" target="_blank"><i class="fas fa-external-link-alt"></i> UN Women</a>
+                <a href="https://www.heforshe.org/" target="_blank"><i class="fas fa-external-link-alt"></i> HeForShe Campaign</a>
+                <a href="https://www.womensaid.org.uk/" target="_blank"><i class="fas fa-external-link-alt"></i> Women's Aid</a>
+            </div>
+            <div class="resource-links">
+                <a href="https://www.plannedparenthood.org/" target="_blank"><i class="fas fa-external-link-alt"></i> Planned Parenthood</a>
+                <a href="https://www.now.org/" target="_blank"><i class="fas fa-external-link-alt"></i> National Organization for Women</a>
+                <a href="https://www.womendeliver.org/" target="_blank"><i class="fas fa-external-link-alt"></i> Women Deliver</a>
+            </div>
+        </div>
+        <p class="text-gray-600 italic mt-4">Stay informed, stay empowered!</p>
+    </div>
+
+    <div class="slideshow-container">
+        <div class="mySlides"><img src="{% static 'Images/slideshow/ss1.png' %}" alt="Slide 1"></div>
+        <div class="mySlides"><img src="{% static 'Images/slideshow/ss2.png' %}" alt="Slide 2"></div>
+        <div class="mySlides"><img src="{% static 'Images/slideshow/ss3.png' %}" alt="Slide 3"></div>
+        <div class="mySlides"><img src="{% static 'Images/slideshow/ss4.png' %}" alt="Slide 4"></div>
+        <div class="mySlides"><img src="{% static 'Images/slideshow/ss5.png' %}" alt="Slide 5"></div>
+        <div class="prev" onclick="plusDivs(-1)">&#10094;</div>
+        <div class="next" onclick="plusDivs(1)">&#10095;</div>
+    </div>
+    <script>
+        let slideIndex = 1;
+        showDivs(slideIndex);
+        function plusDivs(n) {
+            showDivs(slideIndex += n);
+        }
+        function showDivs(n) {
+            const slides = document.getElementsByClassName("mySlides");
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex-1].style.display = "block";
+        }
+        function carousel() {
+            showDivs(slideIndex);
+            slideIndex++;
+            setTimeout(carousel, 3000);
+        }
+        carousel();
+    </script>
+
+    <footer class="footer">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Our Motto</h2>
+                    <p class="text-xl text-white">"FIGHT BACK! BE ALERT!"</p>
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <a href="/home" class="text-lg">Back to Top</a>
+                    <a href="/developers" class="text-lg">Developers</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="container mx-auto px-6">
+                Created by Gauri Mamidwar | <a href="mailto:gaurimamidwar@gmail.com">gaurimamidwar@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
